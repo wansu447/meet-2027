@@ -111,25 +111,67 @@
   audio.preload = "none";
   audio.loop = true;
   audio.volume = .76;
+  let requested = false;
+  let atEnd = false;
+  let retry;
   function mark(on) {
     toggle.setAttribute("aria-pressed",String(on));
     toggle.title=on?"暂停音乐":"播放音乐";
     toggle.setAttribute("aria-label",toggle.title);
   }
-  audio.addEventListener("playing",()=>mark(true));
-  audio.addEventListener("pause",()=>mark(false));
-  audio.addEventListener("ended",()=>mark(false));
-  toggle.addEventListener("click",async()=>{
-    if(!audio.paused) {audio.pause();mark(false);return}
+  function stop() {
+    requested = false;
+    atEnd = false;
+    clearTimeout(retry);
+    audio.pause();
+    mark(false);
+  }
+  async function play() {
+    if (!requested || document.hidden) return;
     try {
       if(!audio.hasAttribute("src")) audio.src="assets/waltz.mp3";
       await audio.play();
-      mark(!audio.paused);
+      if (!requested || document.hidden) stop();
+      else mark(!audio.paused);
     } catch(error) {
-      mark(false);
-      if(error.name!=="AbortError" && typeof say==="function") say("暂时无法播放音乐，请稍后再试");
+      if (!requested || error.name === "AbortError") return;
+      stop();
+      if (typeof say==="function") say("暂时无法播放音乐，请稍后再试");
+    }
+  }
+  function resumeLoop() {
+    clearTimeout(retry);
+    if (!requested || !atEnd || !audio.paused || document.hidden || audio.currentTime>.2) return;
+    atEnd = false;
+    play();
+  }
+  audio.addEventListener("timeupdate",()=>{
+    if (!audio.paused && audio.currentTime>.2) atEnd = audio.duration-audio.currentTime<1.3;
+  });
+  audio.addEventListener("playing",()=>mark(requested));
+  audio.addEventListener("pause",()=>{
+    // A few WebKit builds pause as the native loop seeks to zero.
+    // Only resume a verified loop boundary, never a pause by the listener.
+    if (requested && atEnd && audio.currentTime<=.2 && !document.hidden) {
+      clearTimeout(retry);
+      retry = setTimeout(resumeLoop,180);
+    } else if (audio.paused && !audio.ended) {
+      stop();
     }
   });
-  document.addEventListener("visibilitychange",()=>{if(document.hidden) audio.pause()});
-  window.addEventListener("pagehide",()=>audio.pause());
+  audio.addEventListener("seeked", resumeLoop);
+  audio.addEventListener("ended",()=>{
+    if (!requested || document.hidden) return;
+    atEnd = true;
+    audio.currentTime = 0;
+    clearTimeout(retry);
+    retry = setTimeout(resumeLoop,180);
+  });
+  toggle.addEventListener("click",()=>{
+    if (requested) {stop();return}
+    requested = true;
+    play();
+  });
+  document.addEventListener("visibilitychange",()=>{if(document.hidden) stop()});
+  window.addEventListener("pagehide",stop);
 })();

@@ -96,6 +96,10 @@ $("#reply").addEventListener("click", async ()=>{
     say("回信已复制，贴到聊天框发给我吧！");
   } catch {
     const field = $("#letter textarea");
+    if (typeof $("#letter").showModal !== "function") {
+      window.prompt("复制这句话，回到聊天框发给我吧。", replyText);
+      return;
+    }
     field.value = replyText;
     $("#letter").showModal();
     field.focus();

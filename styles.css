@@ -212,11 +212,22 @@ button:active,a:active {transform:translateY(2px) scale(.98)}
 }
 #line {-webkit-text-stroke:.028em}
 .digits b {-webkit-text-stroke:.05em}
-@media(max-height:520px) and (orientation:landscape){
-  :root {--unit:max(1vh,3.4px)}
+@media(max-height:520px) and (max-aspect-ratio:4/5){
+  :root {--unit:max(1vh,4.2px)}
+  @supports (height:100dvh){:root{--unit:max(1dvh,4.2px)}}
+  .round {width:37px;top:calc(6px + var(--top));font-size:20px}
+  .eyebrow {font-size:13px}
+  .greeting {gap:1vh;padding-top:calc(2.8vh + var(--top))}
+  .foot {gap:2vh;padding-bottom:0}
+  #countdown {font-size:14px}
+  .buttons button {height:2.52em}
+}
+@media(max-height:520px) and (min-aspect-ratio:4/5){
+  :root {--unit:max(1vh,3.2px)}
+  @supports (height:100dvh){:root{--unit:max(1dvh,3.2px)}}
   .greeting {gap:.8vh}
   .eyebrow {font-size:13px}
-  #line {font-size:15px}
+  #line {font-size:min(4.5vw,15px)}
   .buttons button {font-size:16px;height:2.35em}
   .foot {gap:1.9vh;padding-bottom:0}
   #countdown,.wish {font-size:13px}
