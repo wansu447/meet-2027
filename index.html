@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>一起跨年吗？ · 2026 跨年邀请函</title>
+    <meta name="theme-color" content="#12265b">
+    <meta name="description" content="12 月 31 日晚，今年的最后十秒，想和你一起倒数。">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="一起跨年吗？">
+    <meta property="og:description" content="12 月 31 日晚，今年的最后十秒，想和你一起倒数。">
+    <meta property="og:url" content="https://wansu447.github.io/meet-2027/">
+    <meta property="og:image" content="https://wansu447.github.io/meet-2027/assets/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="小兔和小熊围着同一条红围巾，在雪地里点仙女棒。">
+    <link rel="icon" href="assets/heart.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon.png">
+    <link rel="preload" href="assets/snowtype.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/snowround.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="yes_style.css">
+</head>
+<body data-view="invite">
+  <!-- Adapted from ivysone/Will-you-be-my-Valentine- (MIT). See LICENSE. -->
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 28 26"><path fill="currentColor" stroke="none" d="M14.2 24C11 21.3.7 14.5 1 8.3 1.5 1.3 9.2-.5 14.2 6.2 19.6-1 27 2.1 27.1 8.1 27 14.7 19 20.8 14.2 24Z"/></symbol>
+    <symbol id="think" viewBox="0 0 28 26"><path d="M23.8 16.4C27 14.4 27.9 5.4 18.4 5.3 16 .1 7 .6 5.8 6.3-1.4 7.3-.2 17 6.6 16.9 8.4 21 13.3 20.7 15.4 18.2 18.9 19.7 22.1 18.9 23.8 16.4Z"/><circle cx="19.5" cy="21.9" r="1.6"/><path d="M24.2 24.7h.1M9.4 11h.1m4.3 0h.1m4.3 0h.1" stroke-width="2.5"/></symbol>
+    <symbol id="return" viewBox="0 0 26 26"><path d="M11 5 3.5 12.5 11 20M4 12.5h11q8 0 7 8"/></symbol>
+    <symbol id="note" viewBox="0 0 28 28"><path d="M10.5 20V7.7l12-3.3v13M11 11.4l11-3"/><ellipse cx="7.2" cy="20.9" rx="3.7" ry="2.9" transform="rotate(-22 7 21)" fill="currentColor" stroke="none"/><ellipse cx="19.1" cy="18.3" rx="3.7" ry="2.9" transform="rotate(-22 19 18)" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="mail" viewBox="0 0 28 26"><rect x="2.4" y="4.5" width="23.2" height="17" rx="3"/><path d="m3.5 6 10.4 8.6L24.5 6M3 20l7.5-8m14 8-7-8"/></symbol>
+    <symbol id="ticket-icon" viewBox="0 0 28 26"><g transform="rotate(-12 14 13)"><path d="M2 5h24v5a3 3 0 0 0 0 6v5H2v-5a3 3 0 0 0 0-6Z"/><path d="M18 5v2m0 5v2m0 5v2"/><path d="M10.5 16.5c-7.5-6.7-1.1-8.7 0-5.4 2.1-3.4 7.4-.6 0 5.4Z" stroke-width="1.4" fill="currentColor"/></g></symbol>
+    <symbol id="spark" viewBox="0 0 28 26"><path d="M14 2c-.5 8-3 10-10 11 7 1 9 3 10 11 1-8 3-10 10-11-7.1-1-9-3-10-11ZM4 4l2 2m16 14 2 2M4 22l2-2M22 6l2-2"/></symbol>
+  </svg>
+  <main class="container">
+    <div class="gif_container" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="assets/snow-portrait.webp">
+        <img src="assets/snow-night.webp" alt="" fetchpriority="high">
+      </picture>
+      <i class="glint glint-l"></i><i class="glint glint-r"></i>
+    </div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <a class="round back" href="./" aria-label="返回邀请" hidden><svg class="icon" aria-hidden="true"><use href="#return"/></svg></a>
+    <button type="button" id="music" class="round" aria-label="播放音乐" aria-pressed="false" title="播放音乐"><svg class="icon" aria-hidden="true"><use href="#note"/></svg><i></i></button>
+    <header class="greeting">
+      <p class="eyebrow"><svg class="envelope" viewBox="0 0 42 34" aria-hidden="true">
+          <g stroke="#ffe9af" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none">
+            <path d="M5 6Q4 6 4 9L4.5 26Q4 29 7 29L36 28.8Q38 29 38 26L37.5 8Q37.5 5.5 34.3 5.5Z"/>
+            <path d="m5 8 15.5 12 16-12M5.5 27 16 17m21 10L26 17"/>
+          </g><path d="M21 24C19 22 11 16 15 12.5Q18 10 21 14Q24 9 27.5 12.5C31 16.5 23 23 21 24Z" fill="#ffabba" stroke="#ffced2" stroke-width=".7"/>
+          </svg><span id="occasion">跨年邀请函</span><i></i><time datetime="2026-12-31">2026.12.31</time></p>
+      <div class="lettering">
+        <svg class="heading-star" aria-hidden="true" viewBox="0 0 54 63"><path fill="#ffe194" d="M23 13Q22 32 6 35Q22 37 23 56Q26 37 40 35Q25 33 23 13Z"/><path fill="#fff2cd" d="M43 1Q42 11 34 12Q42 14 43 24Q45 14 52 12Q44 11 43 1Z"/></svg>
+        <h1 class="header_text" tabindex="-1" aria-label="一起跨年吗？"><span aria-hidden="true">一</span><span aria-hidden="true">起</span><span aria-hidden="true">跨</span><span aria-hidden="true">年</span><span aria-hidden="true">吗</span><span aria-hidden="true">？</span></h1>
+        <svg class="heading-star" aria-hidden="true" viewBox="0 0 54 63"><path fill="#ffe194" d="M23 13Q22 32 6 35Q22 37 23 56Q26 37 40 35Q25 33 23 13Z"/><path fill="#fff2cd" d="M43 1Q42 11 34 12Q42 14 43 24Q45 14 52 12Q44 11 43 1Z"/></svg>
+      </div>
+      <p id="line">今年的最后十秒，想和你一起倒数。</p>
+    </header>
+    <div class="foot">
+      <div class="buttons" id="invite">
+        <button type="button" class="primary yes-button" id="accept"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg><span>好呀，一起！</span></button>
+        <button type="button" class="secondary no-button" id="maybe"><svg class="icon" aria-hidden="true"><use href="#think"/></svg><span>再想想</span></button>
+      </div>
+      <div class="buttons" id="yes" hidden>
+        <button type="button" class="primary" id="reply"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>复制回信</span></button>
+        <button type="button" class="secondary" id="ticket"><svg class="icon" aria-hidden="true"><use href="#ticket-icon"/></svg><span>双人纪念票</span></button>
+      </div>
+      <div class="buttons" id="later" hidden>
+        <button type="button" class="primary" id="again"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><span>再放一次</span></button>
+        <button type="button" class="secondary" id="reset"><svg class="icon" aria-hidden="true"><use href="#return"/></svg><span>返回邀请</span></button>
+      </div>
+      <div class="buttons" id="newyear" hidden>
+        <button type="button" class="primary" id="firework"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><span>一起放烟花</span></button>
+        <button type="button" class="secondary" id="card"><svg class="icon" aria-hidden="true"><use href="#ticket-icon"/></svg><span>新年贺卡</span></button>
+      </div>
+      <div id="countdown" role="timer" aria-live="off">
+        <span class="until">距离 2027 还有</span>
+        <span class="digits"><b>00</b>天<b>00</b>时<b>00</b>分<b>00</b>秒</span>
+      </div>
+      <p class="wish" hidden>愿这一年，平安喜乐，常常见面。</p>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <dialog id="keepsake" aria-label="跨年双人纪念票">
+    <button type="button" class="close round" aria-label="关闭">×</button>
+    <img id="souvenir" alt="2026 年 12 月 31 日跨年夜，双人纪念票">
+    <a class="save" download="跨年双人纪念票.png">保存图片</a>
+    <p>也可以长按图片保存</p>
+  </dialog>
+  <dialog id="letter" aria-label="回信内容">
+    <button type="button" class="close round" aria-label="关闭">×</button>
+    <h2>给你的回信</h2>
+    <p>长按复制这句话，回到聊天框发给我吧。</p>
+    <textarea rows="3" aria-label="回信" readonly></textarea>
+  </dialog>
+  <noscript>请打开浏览器的 JavaScript 来回复邀请。</noscript>
+  <script src="evening.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

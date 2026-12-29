@@ -1,0 +1,50 @@
+/* The invitation and the answer share one scene, even on a direct visit. */
+body[data-view="yes"] .header_text span:nth-child(3),
+body[data-view="yes"] .header_text span:nth-child(4){color:#ffcebf}
+body[data-view="later"] .lettering {font-size:min(9.7vh,10.3vw)}
+body[data-view="newyear"] .header_text {color:#ffe4a6}
+body[data-view="newyear"] .header_text span:nth-child(3),
+body[data-view="newyear"] .header_text span:nth-child(4){color:#fff1d9}
+body[data-view="newyear"] .wish {color:#394a77}
+#toast {
+  position:absolute;top:70%;left:50%;z-index:5;
+  margin:0;white-space:nowrap;max-width:94%;padding:.64em 1.08em;
+  color:#fff9ed;background:#243964f2;text-align:center;box-shadow:0 4px 14px #131c484a;
+  font-size:clamp(15px,2.3vh,22px);letter-spacing:.02em;
+  border-radius:1.7em;pointer-events:none;opacity:0;
+  transform:translate(-50%,-10%);transition:opacity .16s,transform .2s;
+}
+#toast.on {opacity:1;transform:translate(-50%,-40%)}
+dialog {
+  border:none;box-sizing:border-box;background:transparent;
+  padding:0;color:#fff8e9;text-align:center;
+  margin:auto;outline:none;max-width:none;max-height:100%;
+}
+dialog::backdrop {background:rgba(11,24,60,.81);backdrop-filter:blur(7px)}
+dialog[open] {animation:unwrap .3s ease-out}
+@keyframes unwrap {from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
+#keepsake {width:min(94vw,570px);padding:52px 0 10px;overflow:auto}
+#keepsake .close {right:5%;top:3px}
+.close {position:absolute;font-size:28px;line-height:1.2;width:40px;height:40px;font-family:system-ui,sans-serif;font-weight:300}
+#souvenir {display:block;margin:0 auto;width:auto;height:auto;max-height:calc(100vh - 182px);max-height:calc(100dvh - 182px);max-width:90%;border-radius:19px;-webkit-touch-callout:default;box-shadow:0 14px 40px #10193559}
+.save {display:inline-flex;align-items:center;justify-content:center;margin:18px 0 10px;background:#ffe8d4;color:#793546;font-size:19px;border-radius:80px;padding:11px 2em;min-height:44px}
+#keepsake p {font-size:15px;letter-spacing:.04em}
+#letter {background:#fff7ea;width:min(91%,420px);padding:35px 22px 26px;border-radius:26px;color:#354674}
+#letter .close {right:10px;top:10px;background:none;border:0;color:#455585;box-shadow:none}
+#letter h2 {font-size:28px;color:#c84b64}
+#letter p {font-size:16px;margin:14px 0;line-height:1.5}
+textarea {width:100%;border:1px dashed #d7b38f;border-radius:12px;padding:1em;box-sizing:border-box;resize:none;font-size:18px;color:#30456d;line-height:1.5;background:#fffefa}
+@media(max-aspect-ratio:4/5){
+  #toast {top:61%;font-size:min(4.3vw,20px)}
+  body[data-view="later"] .lettering {font-size:min(11.6vw,8.3vh)}
+  #yes button,#later button,#newyear button {font-size:clamp(16px,min(5vw,3.05vh),26px)}
+  #yes button,#newyear button {padding:0 .9em}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  #keepsake {padding:0;width:90%;max-height:100vh}
+  #keepsake[open] {display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center}
+  #keepsake .close {right:2%}
+  #souvenir {max-height:90vh;grid-row:1/3;grid-column:1}
+  .save {justify-self:center;align-self:end}
+  #keepsake p {align-self:start}
+}
